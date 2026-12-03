@@ -1,0 +1,26 @@
+# LaTeX build output
+build/
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.bbl
+*.blg
+*.lof
+*.lot
+*.nav
+*.snm
+*.vrb
+
+# Personal data and outputs (not in the public repo)
+contact.tex
+*.pdf
+*.docx
+
+# Editor / OS
+.DS_Store
+*.swp
+*~
