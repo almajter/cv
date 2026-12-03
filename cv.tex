@@ -1,180 +1,119 @@
-%-------------------------
-% Resume in Latex
-% Author : Jake Gutierrez
-% Based off of: https://github.com/sb2nov/resume
-% License : MIT
-%------------------------
+\documentclass[a4paper,10pt]{article}
 
-\documentclass[a4paper,11pt]{article}
-
-\usepackage{latexsym}
 \usepackage[T1]{fontenc}
-\usepackage[empty]{fullpage}
-\usepackage{titlesec}
-\usepackage{marvosym}
-\usepackage[usenames,dvipsnames]{color}
-\usepackage{verbatim}
-\usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
-\usepackage{fancyhdr}
+\usepackage[default]{sourcesanspro}
 \usepackage[slovene]{babel}
-\usepackage{tabularx}
-\usepackage{fontawesome5}
-\usepackage{multicol}
-\setlength{\multicolsep}{-3.0pt}
-\setlength{\columnsep}{-1pt}
+\usepackage[a4paper,top=1.3cm,bottom=1.2cm,left=1.8cm,right=1.8cm]{geometry}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{array}
+\usepackage{hyperref}
 \input{glyphtounicode}
-
-
-%----------FONT OPTIONS----------
-% sans-serif
-% \usepackage[sfdefault]{FiraSans}
-% \usepackage[sfdefault]{roboto}
-% \usepackage[sfdefault]{noto-sans}
-% \usepackage[default]{sourcesanspro}
-
-% serif
-% \usepackage{CormorantGaramond}
-% \usepackage{charter}
-
-
-\pagestyle{fancy}
-\fancyhf{} % clear all header and footer fields
-\fancyfoot{}
-\renewcommand{\headrulewidth}{0pt}
-\renewcommand{\footrulewidth}{0pt}
-
-% Adjust margins
-\addtolength{\oddsidemargin}{-0.6in}
-\addtolength{\evensidemargin}{-0.5in}
-\addtolength{\textwidth}{1.19in}
-\addtolength{\topmargin}{-.7in}
-\addtolength{\textheight}{1.4in}
-
-\urlstyle{same}
-
-\raggedbottom
-\raggedright
-\setlength{\tabcolsep}{0in}
-
-% Sections formatting
-\titleformat{\section}{
-  \vspace{-4pt}\scshape\raggedright\large\bfseries
-}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
-
-% Ensure that generate pdf is machine readable/ATS parsable
 \pdfgentounicode=1
 
-%-------------------------
-% Custom commands
-\newcommand{\resumeItem}[1]{
-  \item\small{
-    {#1 \vspace{-2pt}}
-  }
-}
+\definecolor{grey}{gray}{0.40}
+\definecolor{rule}{gray}{0.75}
+\definecolor{link}{RGB}{40,80,140}
+\hypersetup{colorlinks=true, urlcolor=link, linkcolor=link}
 
-\newcommand{\classesList}[4]{
-    \item\small{
-        {#1 #2 #3 #4 \vspace{-2pt}}
-  }
-}
+\pagestyle{empty}
+\raggedright
+\setlength{\parindent}{0pt}
+\urlstyle{same}
 
-\newcommand{\resumeSubheading}[4]{
-  \vspace{-2pt}\item
-    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
-      \textbf{#1} & \textbf{\small #2} \\
-      \textit{\small#3} & \textit{\small #4} \\
-    \end{tabular*}\vspace{-7pt}
-}
+% No contact details without contact.tex
+\newif\ifcontact
+\IfFileExists{contact.tex}{\input{contact}\contacttrue}{}
 
-\newcommand{\resumeSubSubheading}[2]{
-    \item
-    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
-      \textit{\small#1} & \textit{\small #2} \\
-    \end{tabular*}\vspace{-7pt}
-}
+\titleformat{\section}{\normalsize\bfseries}{}{0em}{\MakeUppercase}[{\color{rule}\titlerule}]
+\titlespacing*{\section}{0pt}{9pt}{4pt}
 
-\newcommand{\resumeProjectHeading}[2]{
-    \item
-    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
-      \small#1 & \textbf{\small #2}\\
-    \end{tabular*}\vspace{-7pt}
-}
+\setlist[itemize]{leftmargin=1.1em, label={\textcolor{grey}{--}}, topsep=2pt, itemsep=1pt, parsep=0pt}
 
-\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+% Job or school: title, place, dates
+\newcommand{\entry}[3]{%
+  \textbf{#1}\hfill\textcolor{grey}{#3}\par
+  \textcolor{grey}{#2}\par}
 
-\renewcommand\labelitemi{$\vcenter{\hbox{\tiny$\bullet$}}$}
-\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+% Project: name, url, link text, tech, description
+\newcommand{\project}[5]{%
+  \textbf{#1}\hfill\href{#2}{#3\,\raisebox{0.15ex}{\scriptsize$\nearrow$}}\par
+  \textcolor{grey}{\small #4}\par
+  \vspace{1pt}#5\par\vspace{4pt}}
 
-\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
-\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
-\newcommand{\resumeItemListStart}{\begin{itemize}}
-\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
-
-
-\newcommand{\resumeCondensedItem}[3]{
-  \item[]\small{
-    \textbf{#1} \textbar\ \textit{#2} --- #3 \vspace{2pt}
-  }
-}
-
-%-------------------------------------------
-%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\sep}{\textcolor{grey}{\ \ \textperiodcentered\ \ }}
 
 
 \begin{document}
 
 %----------HEADING----------
-\begin{center}
-    {\Huge \scshape Maj Alter} \\ \vspace{2pt}
-    \IfFileExists{contact.tex}{\input{contact}}{\input{contact.example}}
-    \vspace{-8pt}
-\end{center}
+{\fontsize{24}{28}\selectfont\bfseries Maj Alter}\par
+\vspace{4pt}
+Osebna spletna stran: \href{https://alters.si}{\textbf{https://alters.si}}\sep
+GitHub: \href{https://github.com/almajter}{\textbf{https://github.com/almajter}}\par
+\ifcontact
+\vspace{1pt}
+Telefon: \cvphone\sep
+E-pošta: \href{mailto:\cvemail}{\cvemail}\sep
+Naslov: \cvaddress\par
+\fi
 
-%-----------ABOUT ME-----------
+
 \section{O meni}
-\small{Več kot dve leti izkušenj pri razvoju informacijskih sistemov za organizacije državne uprave in javnega sektorja.}
-\vspace{-4pt}
+Full-stack razvijalec z več kot dvema letoma izkušenj z razvojem, avtomatizacijo in infrastrukturo informacijskih sistemov.
 
 
-%-----------EXPERIENCE-----------
 \section{Delovne izkušnje}
-  \resumeSubHeadingListStart
+\entry{Full-stack razvijalec}{Ixtlan Team, Ljubljana}{mar. 2024 -- sep. 2026}
+\begin{itemize}
+  \item Razvoj informacijskega sistema za monitoring okolja za ARSO (Java, Jakarta EE, Angular, Oracle PL/SQL).
+  \item Načrtovanje in razvoj sistema za telemetrično poročanje emisij v zrak v realnem času.
+  \item Podatkovno modeliranje v PowerDesignerju za obsežno relacijsko bazo (približno 500 tabel).
+  \item Dvosmerna integracija šifrantov s sistemom MOP prek Kafke.
+  \item Implementacija podpisovanja PDF dokumentov z digitalnimi potrdili (PDFBox, Bouncy Castle).
+  \item Razvoj skupnega ogrodja podjetja: nove funkcionalnosti v zaledju (Java) in komponente v čelnem delu (Angular).
+  \item Zasnova in vzdrževanje CI/CD (Bamboo, GitLab CI), od Docker slik in Helm chartov do namestitve na Kubernetes.
+  \item Priprava izdaj za naročnika: verzioniranje, skripte za posodobitev baze in navodila za namestitev.
+  \item Razvoj internega MCP strežnika za iskanje po projektni dokumentaciji (Python, pgvector, hibridno iskanje).
+  \item Komunikacija z naročnikom: razjasnjevanje zahtev na sestankih in podpora uporabnikom.
+\end{itemize}
 
-    \resumeSubheading
-      {Razvijalec}{mar. 2024 -- sep. 2026}
-      {Ixtlan Team}{Ljubljana, Slovenija}
-      \resumeItemListStart
-        \resumeItem{Razvoj informacijskih sistemov po naročilu za javno upravo.}
-        \resumeItem{Sodelovanje na sestankih z naročniki in razjasnjevanje zahtev z razvojno ekipo.}
-      \resumeItemListEnd
 
-  \resumeSubHeadingListEnd
-\vspace{-15pt}
+\section{Projekti}
+\project{Plezalni vodnik Zalog}{https://zalog.alters.si}{zalog.alters.si}
+  {Astro, TypeScript, PWA}
+  {Spletni vodnik za balvansko plezanje v Zalogu: skice smeri, izvoz v PDF ali JPG. Po prvem obisku deluje brez povezave in se lahko namesti na telefon kot aplikacija.}
+\project{Domači strežnik}{https://github.com/almajter/homelab}{github.com/almajter/homelab}
+  {Proxmox, Terraform, Ansible, Kubernetes, Argo CD, Cilium}
+  {Gruča kubeadm s tremi vozlišči na enem strežniku Proxmox. Terraform ustvari VM-je, Ansible jih pripravi, Argo CD namesti vse na gručo. Javni promet pride prek Cloudflare tunela.}
+\project{Osebna spletna stran}{https://alters.si}{alters.si}
+  {Astro, GitLab CI, Docker, Helm}
+  {Osebna stran na domačem strežniku: GitLab CI zgradi sliko Docker in Helm chart, Argo CD jo namesti.}
+\project{OBEES \textmd{\textcolor{grey}{--- zmaga na EESTEC Jam by Guardiaris 2025}}}{https://theencrow.itch.io/obees}{theencrow.itch.io/obees}
+  {Godot, GDScript}
+  {Igra, narejena v ekipi v 24 urah.}
 
 
-%-----------EDUCATION-----------
 \section{Izobrazba}
-  \resumeSubHeadingListStart
-    \resumeSubheading
-      {Univerzitetni študij računalništva in matematike}{okt. 2021 -- trenutno}
-      {Univerza v Ljubljani, Fakulteta za računalništvo in informatiko}{}
-    \resumeSubheading
-      {Splošna matura}{2021}
-      {II. gimnazija Maribor}{Maribor, Slovenija}
-  \resumeSubHeadingListEnd
-\vspace{-15pt}
+\entry{Interdisciplinarni univerzitetni študij Računalništvo in matematika}{Univerza v Ljubljani, Fakulteta za računalništvo in informatiko}{okt. 2021 -- predviden zaključek jan. 2027}
+\vspace{3pt}
+\project{Diplomsko delo (v pripravi): Pregled tehnologij MLOps}{https://github.com/almajter/pregled-tehnologij-mlops}{github.com/almajter/pregled-tehnologij-mlops}
+  {OKD, Argo CD, Kubeflow, MLflow, vLLM, PyTorch}
+  {Praktični del: sokratski AI-tutor. Jezikovni model, prilagojen z LoRA, da študenta vodi z vprašanji namesto z odgovori. Cevovod za učenje, vrednotenje in serviranje modela teče na OKD z grafično kartico, vse nameščeno po načelu GitOps z Argo CD.}
 
 
-%-----------SKILLS-----------
-\section{Znanja in veščine}
- \begin{itemize}[leftmargin=0.15in, label={}]
-    \small{\item{
-     \textbf{Jeziki}{: slovenščina (materni), angleščina (B2), nemščina (A1)} \\
-     \textbf{Vozniški izpit}{: kategorija B} \\
-    }}
- \end{itemize}
- \vspace{-15pt}
-
+\section{Znanja}
+\begin{tabular}{@{}>{\bfseries}p{3.4cm}@{}p{\dimexpr\textwidth-3.4cm\relax}@{}}
+  Zaledje         & Java (Jakarta EE, JAX-RS, MicroProfile, WildFly), Maven, REST/OpenAPI, Kafka \\
+  Čelni del       & TypeScript, JavaScript, Angular, RxJS, PrimeNG, Astro, HTML, SCSS \\
+  Podatkovne baze & Podatkovno modeliranje (PowerDesigner), Oracle (SQL, PL/SQL), PostgreSQL (pgvector) \\
+  DevOps          & Git, Docker, Kubernetes, OKD, Helm, GitLab CI, Bitbucket, Bamboo, GitHub Actions, Argo CD \\
+  Infrastruktura  & Linux, VMware vSphere, Proxmox, Terraform, Ansible, Keycloak \\
+  Skripte, orodja & Bash, Python, Jira, Confluence \\
+  Razvoj z AI     & Claude Code (agenti, skills, MCP), lastni MCP strežniki, RAG \\
+  Strojno učenje  & MLflow, Kubeflow Pipelines, vLLM \\
+  Jeziki          & slovenščina (materni jezik), angleščina \\
+\end{tabular}
 
 \end{document}

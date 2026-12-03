@@ -1,22 +1,21 @@
 # CV
 
-LaTeX sources for my CV and cover letter.
+LaTeX source for my CV.
 
 ## Build
 
 Needs a TeX distribution with `latexmk` and `pdflatex` (e.g. `brew install --cask mactex`).
 
 ```sh
-./build.sh          # cv.pdf (and cover.pdf if cover.tex exists)
-./build.sh cv       # only cv.pdf
-./build.sh cover    # only cover.pdf
-./build.sh docx     # cover.tex -> cover.docx (needs pandoc and uv)
+./build.sh          # cv.pdf
 ```
 
-PDFs are written next to their sources and are not committed.
+The PDF is not committed. GitHub Actions builds it on every push to `main` and
+attaches it to the [`latest` release](https://github.com/almajter/cv/releases/tag/latest)
+(without phone, email and address).
 
 ## Contact details
 
-The header reads `contact.tex`, which is gitignored. Without it the build uses
-`contact.example.tex` (placeholder data). To build with real details, copy the
-example to `contact.tex` and fill it in.
+The header reads `contact.tex`, which is gitignored. Without it the phone, email
+and address line is left out. To build with real details, copy
+`contact.example.tex` to `contact.tex` and fill it in.
